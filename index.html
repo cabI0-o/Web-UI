@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InTIRE - Tire Shop System</title>
+    <title>InTIRE | Tire Shop Management</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -14,9 +16,13 @@
     <style>
         :root {
             --yellow: #f5bd35;
-            --dark: #191919;
+            --yellow2: #ffd45c;
+            --ink: #191919;
+            --muted: #858585;
             --bg: #f4f5f7;
-            --green: #21965b
+            --line: #ececec;
+            --green: #21965b;
+            --red: #d94b4b
         }
 
         * {
@@ -26,51 +32,57 @@
         body {
             margin: 0;
             background: var(--bg);
-            font-family: Inter, sans-serif;
-            color: #222;
-            font-size: 13px
+            font: 13px Inter, Arial, sans-serif;
+            color: #202020
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
         }
 
         .sidebar {
             position: fixed;
-            left: 0;
-            top: 0;
+            inset: 0 auto 0 0;
             width: 220px;
-            height: 100vh;
             background: #171717;
-            color: white;
+            color: #fff;
             padding: 20px 14px;
             display: flex;
             flex-direction: column;
-            z-index: 10
+            z-index: 20
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 5px 8px 22px;
-            border-bottom: 1px solid #383838
+            gap: 11px;
+            padding: 4px 8px 23px;
+            border-bottom: 1px solid #343434
         }
 
         .brand-icon {
-            width: 50px;
-            height: 50px;
-            background: var(--yellow);
+            width: 48px;
+            height: 48px;
+            flex: none;
             border-radius: 14px;
+            background: var(--yellow);
             display: grid;
             place-items: center
         }
 
         .brand-icon svg {
-            width: 38px;
-            height: 38px
+            width: 35px;
+            height: 35px
         }
 
         .brand-name {
             font-size: 22px;
             font-weight: 800;
-            font-style: italic
+            font-style: italic;
+            letter-spacing: -1px
         }
 
         .brand-name span {
@@ -78,36 +90,42 @@
         }
 
         .brand small {
-            font-size: 9px;
+            display: block;
             color: #aaa;
-            letter-spacing: 1px
+            font-size: 9px;
+            letter-spacing: 1.1px;
+            margin-top: 2px
         }
 
         .nav-label {
             font-size: 9px;
             color: #777;
-            margin: 24px 12px 9px;
-            letter-spacing: 1.5px
+            letter-spacing: 1.5px;
+            margin: 23px 12px 9px
         }
 
         .nav-menu {
             display: grid;
-            gap: 6px
+            gap: 5px
         }
 
         .nav-menu a {
-            padding: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 13px;
             border-radius: 10px;
             color: #aaa;
             text-decoration: none;
             font-weight: 600;
-            display: flex;
-            gap: 13px;
-            align-items: center
+            font-size: 12px;
+            transition: .2s
         }
 
         .nav-menu a i {
-            width: 19px
+            width: 18px;
+            text-align: center;
+            font-size: 15px
         }
 
         .nav-menu a:hover,
@@ -118,8 +136,8 @@
 
         .sidebar-bottom {
             margin-top: auto;
+            padding: 14px;
             background: #292929;
-            padding: 15px;
             border-radius: 12px
         }
 
@@ -128,11 +146,17 @@
             font-size: 20px
         }
 
+        .sidebar-bottom strong {
+            display: block;
+            margin: 9px 0 4px;
+            font-size: 11px
+        }
+
         .sidebar-bottom p {
-            font-size: 10px;
             color: #aaa;
-            line-height: 1.6;
-            margin: 8px 0 0
+            font-size: 9px;
+            line-height: 1.5;
+            margin: 0
         }
 
         .main {
@@ -145,85 +169,121 @@
             background: #1d1d1d;
             color: white;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 0 25px
+            justify-content: space-between;
+            padding: 0 27px;
+            gap: 15px
+        }
+
+        .search-wrap {
+            position: relative;
+            width: min(370px, 45%)
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            color: #999
         }
 
         .top-search {
+            width: 100%;
             background: #303030;
-            border: 1px solid #444;
+            border: 1px solid #3d3d3d;
             border-radius: 9px;
-            padding: 10px 14px;
+            padding: 9px 12px 9px 34px;
             color: white;
-            width: 330px;
-            outline: none
+            outline: none;
+            font-size: 11px
+        }
+
+        .top-search::placeholder {
+            color: #999
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 17px
+        }
+
+        .top-actions button {
+            background: none;
+            border: 0;
+            color: #eee
         }
 
         .profile {
             display: flex;
             align-items: center;
-            gap: 10px
+            gap: 9px
         }
 
         .avatar {
-            background: var(--yellow);
-            color: #222;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            width: 35px;
-            height: 35px;
             display: grid;
-            place-items: center
+            place-items: center;
+            background: #f3c34c;
+            color: #222;
+            font-weight: 800
+        }
+
+        .profile strong {
+            display: block;
+            font-size: 11px
         }
 
         .profile small {
-            display: block;
             color: #aaa;
             font-size: 9px
         }
 
         .content {
-            padding: 25px;
-            max-width: 1600px;
+            padding: 26px;
+            max-width: 1700px;
             margin: auto
-        }
-
-        .page {
-            display: none
-        }
-
-        .page.active {
-            display: block
         }
 
         .page-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            gap: 10px
+            gap: 12px;
+            margin-bottom: 20px
         }
 
         .page-head h1 {
             font-size: 25px;
             font-weight: 800;
+            letter-spacing: -.8px;
             margin: 0
         }
 
         .page-head p {
+            color: var(--muted);
             font-size: 11px;
-            color: #888;
-            margin: 5px 0
+            margin: 5px 0 0
         }
 
+        .btn-dark-custom,
         .btn-yellow,
-        .btn-dark,
-        .btn-light {
+        .btn-light-custom {
             border: 0;
             border-radius: 9px;
             padding: 10px 14px;
+            font-size: 11px;
             font-weight: 700;
-            font-size: 11px
+            display: inline-flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .btn-dark-custom {
+            background: #191919;
+            color: #fff
         }
 
         .btn-yellow {
@@ -231,44 +291,56 @@
             color: #171717
         }
 
-        .btn-dark {
-            background: #191919;
+        .btn-light-custom {
+            background: #f2f2f2;
+            color: #333
+        }
+
+        .btn-dark-custom:hover {
+            background: #333;
             color: white
         }
 
-        .btn-light {
-            background: #f1f1f1;
-            color: #333
+        .btn-yellow:hover {
+            background: #e8ad22
         }
 
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 13px;
             margin-bottom: 17px
         }
 
         .kpi {
-            background: white;
-            border: 1px solid #eee;
+            background: #fff;
+            border: 1px solid var(--line);
             border-radius: 14px;
-            padding: 17px
+            padding: 16px;
+            min-width: 0
         }
 
         .kpi.dark {
             background: #1e1e1e;
-            color: white
+            color: #fff;
+            border-color: #1e1e1e
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
         }
 
         .kpi-icon {
-            width: 38px;
-            height: 38px;
+            width: 37px;
+            height: 37px;
             border-radius: 10px;
-            background: #fff1ce;
+            background: #fff3d4;
             color: #c68b14;
             display: grid;
             place-items: center;
-            font-size: 16px
+            font-size: 15px
         }
 
         .dark .kpi-icon {
@@ -279,48 +351,65 @@
         .kpi-label {
             font-size: 10px;
             color: #888;
-            margin: 14px 0 4px
+            margin: 13px 0 3px
+        }
+
+        .dark .kpi-label {
+            color: #aaa
         }
 
         .kpi-value {
             font-size: 24px;
             font-weight: 800;
-            margin: 0
+            letter-spacing: -.8px;
+            margin: 0 0 5px
         }
 
         .kpi-note {
             font-size: 9px;
-            color: var(--green);
-            margin-top: 6px
+            color: var(--green)
+        }
+
+        .kpi-note span {
+            color: #999
         }
 
         .panel {
-            background: white;
-            border: 1px solid #eee;
+            background: #fff;
+            border: 1px solid var(--line);
             border-radius: 14px;
             padding: 17px;
-            margin-bottom: 16px;
             min-width: 0
         }
 
         .panel-head {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            gap: 10px
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px
         }
 
-        .panel-head h5 {
+        .panel-head h2 {
             font-size: 13px;
             font-weight: 800;
             margin: 0
         }
 
         .panel-head p {
-            font-size: 10px;
+            font-size: 9px;
             color: #999;
-            margin: 4px 0
+            margin: 4px 0 0
+        }
+
+        .panel-head select,
+        .toolbar select {
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: #666;
+            background: #fff;
+            font-size: 10px
         }
 
         .analytics-grid {
@@ -336,8 +425,36 @@
         }
 
         .donut-area {
-            height: 190px;
+            height: 185px;
+            max-width: 230px;
+            margin: auto;
             position: relative
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 12px
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #666;
+            font-size: 9px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%
+        }
+
+        .legend-item b {
+            margin-left: auto;
+            color: #222
         }
 
         .bottom-grid {
@@ -346,40 +463,74 @@
             gap: 15px
         }
 
-        .item-row {
+        .list-row {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 11px 0;
-            border-bottom: 1px solid #eee
+            gap: 9px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0
         }
 
-        .item-icon {
-            width: 35px;
-            height: 35px;
+        .list-row:last-child {
+            border: 0
+        }
+
+        .mini-icon {
+            width: 34px;
+            height: 34px;
             border-radius: 9px;
-            background: #f2f2f2;
+            background: #f4f4f4;
             display: grid;
-            place-items: center
+            place-items: center;
+            color: #555
         }
 
-        .item-info {
-            flex: 1
+        .row-info {
+            flex: 1;
+            min-width: 0
         }
 
-        .item-info b {
-            font-size: 10px;
-            display: block
+        .row-info b {
+            display: block;
+            font-size: 10px
         }
 
-        .item-info small {
+        .row-info small {
             font-size: 9px;
             color: #999
         }
 
-        .item-price {
+        .row-value {
             font-size: 10px;
-            font-weight: 700
+            font-weight: 700;
+            text-align: right
+        }
+
+        .row-value small {
+            display: block;
+            color: var(--green);
+            font-size: 9px
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 8px;
+            font-size: 9px;
+            font-weight: 700;
+            background: #e8f6ed;
+            color: #27834c;
+            white-space: nowrap
+        }
+
+        .status.pending {
+            background: #fff2d9;
+            color: #a56c12
+        }
+
+        .status.cancelled {
+            background: #fdeaea;
+            color: #bb3c3c
         }
 
         .table-wrap {
@@ -388,15 +539,17 @@
 
         table {
             width: 100%;
-            border-collapse: collapse;
-            min-width: 650px
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 720px
         }
 
         th {
-            background: #fff2cb;
-            padding: 12px;
-            text-align: left;
+            background: #fff3ce;
+            color: #37312a;
             font-size: 10px;
+            padding: 11px 12px;
+            text-align: left;
             white-space: nowrap
         }
 
@@ -407,59 +560,72 @@
             white-space: nowrap
         }
 
-        .status {
-            padding: 5px 9px;
-            border-radius: 20px;
-            background: #e4f5e9;
-            color: #25864b;
-            font-size: 9px
+        tr:last-child td {
+            border-bottom: 0
         }
 
-        .pending {
-            background: #fff0d6;
-            color: #a66d17
-        }
-
-        .cancelled {
-            background: #fde7e7;
-            color: #bd4141
-        }
-
-        .actions {
+        .table-actions {
             display: flex;
-            gap: 5px
+            gap: 7px
         }
 
-        .actions button {
+        .icon-btn {
             border: 0;
-            border-radius: 5px;
-            padding: 6px 8px;
-            background: #f2f2f2
+            background: #f5f5f5;
+            border-radius: 6px;
+            width: 27px;
+            height: 27px;
+            color: #555
         }
 
-        .actions .edit {
+        .icon-btn.edit {
             color: #3268b7
         }
 
-        .actions .delete {
+        .icon-btn.delete {
             color: #d34c4c
+        }
+
+        .icon-btn.view {
+            color: #4080ba
         }
 
         .toolbar {
             display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 13px;
             flex-wrap: wrap
         }
 
-        .toolbar input,
-        .toolbar select,
-        .form-control {
-            border: 1px solid #e5e5e5;
+        .toolbar-left,
+        .toolbar-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .field-search {
+            border: 1px solid #e8e8e8;
             border-radius: 8px;
-            padding: 10px;
-            font-size: 11px
+            padding: 9px 11px;
+            min-width: 210px;
+            font-size: 10px;
+            outline: none
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px;
+            color: #999
+        }
+
+        .empty-state i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #ccc
         }
 
         .form-grid {
@@ -475,46 +641,19 @@
             margin-bottom: 6px
         }
 
-        .modal-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #0008;
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 15px
+        .form-control-custom {
+            width: 100%;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 10px 11px;
+            font-size: 11px;
+            outline: none;
+            background: #fff
         }
 
-        .modal-bg.show {
-            display: flex
-        }
-
-        .modal-card {
-            background: white;
-            border-radius: 15px;
-            padding: 23px;
-            width: min(600px, 100%);
-            max-height: 90vh;
-            overflow: auto
-        }
-
-        .modal-head {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 18px
-        }
-
-        .modal-head h4 {
-            font-size: 17px;
-            font-weight: 800
-        }
-
-        .close {
-            border: 0;
-            background: #eee;
-            border-radius: 7px;
-            padding: 5px 10px
+        .form-control-custom:focus {
+            border-color: #e5b532;
+            box-shadow: 0 0 0 3px #f5bd3520
         }
 
         .form-actions {
@@ -524,75 +663,181 @@
             margin-top: 18px
         }
 
+        .modal-backdrop-custom {
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 200
+        }
+
+        .modal-backdrop-custom.show {
+            display: flex
+        }
+
+        .modal-card {
+            width: min(620px, 100%);
+            max-height: 90vh;
+            overflow: auto;
+            background: #fff;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 20px 60px #0003
+        }
+
+        .modal-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px
+        }
+
+        .modal-title h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin: 0
+        }
+
+        .close-btn {
+            border: 0;
+            background: #f2f2f2;
+            border-radius: 8px;
+            width: 30px;
+            height: 30px
+        }
+
         .report-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 13px
+            gap: 13px;
+            margin-bottom: 16px
         }
 
         .report-stat {
             background: #fafafa;
-            padding: 16px;
             border: 1px solid #eee;
-            border-radius: 10px
+            border-radius: 11px;
+            padding: 15px
         }
 
         .report-stat small {
-            color: #888
+            color: #888;
+            font-size: 9px
         }
 
         .report-stat strong {
             display: block;
             font-size: 20px;
-            margin-top: 7px
+            margin-top: 6px
         }
 
         .notice {
-            background: #fff7df;
-            padding: 12px;
+            padding: 11px 13px;
             border-radius: 9px;
+            background: #fff8e6;
+            color: #7d5b13;
             font-size: 10px;
-            color: #765713;
-            margin-bottom: 15px
+            line-height: 1.6;
+            margin-bottom: 14px
         }
 
         .settings-row {
-            padding: 15px 0;
-            border-bottom: 1px solid #eee;
             display: flex;
-            justify-content: space-between
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee
+        }
+
+        .settings-row b {
+            font-size: 11px
         }
 
         .settings-row small {
             display: block;
-            color: #888
+            color: #999;
+            font-size: 9px;
+            margin-top: 4px
+        }
+
+        .switch {
+            accent-color: #dca51e;
+            width: 16px;
+            height: 16px
+        }
+
+        .page-section {
+            display: none
+        }
+
+        .page-section.active {
+            display: block
         }
 
         .footer {
             text-align: center;
-            padding: 20px;
             color: #aaa;
-            font-size: 9px
+            font-size: 9px;
+            padding: 20px 0 5px
         }
 
-        @media(max-width:1100px) {
+        .mobile-toggle {
+            display: none
+        }
+
+        .database-table {
+            margin-bottom: 16px
+        }
+
+        .database-table table {
+            min-width: 600px
+        }
+
+        .database-table th {
+            background: #fff3ce
+        }
+
+        .database-table td {
+            white-space: normal
+        }
+
+        .database-table .panel-head {
+            margin-bottom: 12px
+        }
+
+        .database-intro {
+            font-size: 11px;
+            color: #777;
+            line-height: 1.7
+        }
+
+        .relationship-list {
+            font-size: 11px;
+            color: #777;
+            line-height: 2
+        }
+
+        @media(max-width:1150px) {
             .kpi-grid {
                 grid-template-columns: repeat(2, 1fr)
-            }
-
-            .analytics-grid {
-                grid-template-columns: 1fr
             }
 
             .bottom-grid {
                 grid-template-columns: 1fr 1fr
             }
+
+            .analytics-grid {
+                grid-template-columns: 1fr
+            }
         }
 
         @media(max-width:760px) {
             .sidebar {
-                width: 65px;
-                padding: 12px 7px
+                width: 66px;
+                padding: 14px 8px
             }
 
             .brand {
@@ -602,30 +847,43 @@
 
             .brand-copy,
             .nav-label,
-            .nav-menu span,
+            .nav-menu a span,
             .sidebar-bottom {
                 display: none
             }
 
+            .nav-menu {
+                margin-top: 20px
+            }
+
             .nav-menu a {
                 justify-content: center;
-                padding: 14px 5px
+                padding: 13px 5px
+            }
+
+            .nav-menu a i {
+                width: auto
             }
 
             .main {
-                margin-left: 65px
+                margin-left: 66px
             }
 
             .topbar {
-                padding: 0 12px
+                padding: 0 13px
             }
 
-            .top-search {
-                width: 150px
+            .search-wrap {
+                width: 42%
+            }
+
+            .profile-copy,
+            .date-label {
+                display: none
             }
 
             .content {
-                padding: 14px
+                padding: 16px
             }
 
             .bottom-grid {
@@ -633,8 +891,8 @@
             }
         }
 
-        @media(max-width:500px) {
-            .top-search {
+        @media(max-width:520px) {
+            .search-wrap {
                 display: none
             }
 
@@ -650,13 +908,25 @@
                 font-size: 19px
             }
 
+            .page-head h1 {
+                font-size: 21px
+            }
+
+            .page-head {
+                align-items: flex-start
+            }
+
             .form-grid,
             .report-grid {
                 grid-template-columns: 1fr
             }
 
-            .page-head h1 {
-                font-size: 20px
+            .panel {
+                padding: 13px
+            }
+
+            .top-actions {
+                gap: 10px
             }
         }
     </style>
@@ -666,11 +936,11 @@
 
     <aside class="sidebar">
         <div class="brand">
-            <div class="brand-icon">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="40" fill="#171717" />
+            <div class="brand-icon" aria-label="InTIRE tire logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img">
+                    <circle cx="50" cy="50" r="39" fill="#171717" />
                     <circle cx="50" cy="50" r="28" fill="#777" />
-                    <circle cx="50" cy="50" r="19" fill="#222" />
+                    <circle cx="50" cy="50" r="20" fill="#222" />
                     <circle cx="50" cy="50" r="8" fill="#f5bd35" />
                     <g stroke="#f5bd35" stroke-width="4" stroke-linecap="round">
                         <path d="M50 12v10M50 78v10M12 50h10M78 50h10M23 23l8 8M69 69l8 8M77 23l-8 8M31 69l-8 8" />
@@ -684,69 +954,96 @@
         </div>
 
         <div class="nav-label">WORKSPACE</div>
-        <nav class="nav-menu">
-            <a href="#" class="active" data-page="dashboard"><i class="fa fa-house"></i><span>Dashboard</span></a>
-            <a href="#" data-page="sales"><i class="fa fa-cart-shopping"></i><span>Sales / Orders</span></a>
-            <a href="#" data-page="products"><i class="fa fa-box"></i><span>Products</span></a>
-            <a href="#" data-page="customers"><i class="fa fa-users"></i><span>Customers</span></a>
-            <a href="#" data-page="analytics"><i class="fa fa-chart-line"></i><span>Analytics</span></a>
-            <a href="#" data-page="reports"><i class="fa fa-file-lines"></i><span>Reports</span></a>
+        <nav class="nav-menu" id="mainNav">
+            <a href="#" class="active" data-page="dashboard"><i class="fa-solid fa-house"></i><span>Dashboard</span></a>
+            <a href="#" data-page="sales"><i class="fa-solid fa-cart-shopping"></i><span>Sales / Orders</span></a>
+            <a href="#" data-page="products"><i class="fa-solid fa-box"></i><span>Products</span></a>
+            <a href="#" data-page="customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+            <a href="#" data-page="analytics"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a>
+            <a href="#" data-page="reports"><i class="fa-solid fa-file-lines"></i><span>Reports</span></a>
+            <a href="#" data-page="database"><i class="fa-solid fa-database"></i><span>Database Structure</span></a>
         </nav>
+
         <div class="nav-label">SYSTEM</div>
         <nav class="nav-menu">
-            <a href="#" data-page="settings"><i class="fa fa-gear"></i><span>Settings</span></a>
+            <a href="#" data-page="settings"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
         </nav>
+
         <div class="sidebar-bottom">
-            <i class="fa fa-gauge-high"></i>
-            <p><b>InTIRE Business Intelligence</b><br>Manage tire sales, inventory, and customers.</p>
+            <i class="fa-solid fa-gauge-high"></i>
+            <strong>InTIRE Business Intelligence</strong>
+            <p>Manage tire sales, inventory, customers, and business performance in one place.</p>
         </div>
     </aside>
 
     <main class="main">
         <header class="topbar">
-            <input class="top-search" id="globalSearch" placeholder="Search records...">
-            <div class="profile">
-                <div class="avatar"><i class="fa fa-user"></i></div>
-                <div><b>Admin User</b><small>Administrator</small></div>
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="globalSearch" class="top-search" placeholder="Search products, orders, customers...">
+            </div>
+            <div class="top-actions">
+                <button type="button" title="Notifications"><i class="fa-regular fa-bell"></i></button>
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div class="profile-copy">
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
             </div>
         </header>
 
         <div class="content">
 
-        
-            <section class="page active" id="page-dashboard">
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="page-dashboard">
                 <div class="page-head">
                     <div>
                         <h1>Sales Dashboard</h1>
-                        <p>Monitor your tire shop performance and growth.</p>
+                        <p>Monitor your tire shop performance and business growth.</p>
                     </div>
-                    <button class="btn-dark" onclick="showPage('reports')">View Reports</button>
+                    <button class="btn-dark-custom" onclick="showPage('reports')">
+                        <i class="fa-solid fa-file-export"></i> View Reports
+                    </button>
                 </div>
 
                 <div class="kpi-grid">
                     <div class="kpi dark">
-                        <div class="kpi-icon"><i class="fa fa-wallet"></i></div>
+                        <div class="kpi-top">
+                            <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div><i
+                                class="fa-solid fa-ellipsis" style="color:#888"></i>
+                        </div>
                         <p class="kpi-label">Total Revenue</p>
-                        <h2 class="kpi-value" id="revenue">₱0</h2>
-                        <div class="kpi-note">Completed sales</div>
+                        <h2 class="kpi-value" id="dashRevenue">₱0.00</h2>
+                        <div class="kpi-note">Sales revenue <span>from recorded orders</span></div>
                     </div>
                     <div class="kpi">
-                        <div class="kpi-icon"><i class="fa fa-cart-shopping"></i></div>
+                        <div class="kpi-top">
+                            <div class="kpi-icon"><i class="fa-solid fa-cart-shopping"></i></div><i
+                                class="fa-solid fa-ellipsis" style="color:#aaa"></i>
+                        </div>
                         <p class="kpi-label">Total Orders</p>
-                        <h2 class="kpi-value" id="orders">0</h2>
+                        <h2 class="kpi-value" id="dashOrders">0</h2>
                         <div class="kpi-note">Recorded transactions</div>
                     </div>
                     <div class="kpi">
-                        <div class="kpi-icon"><i class="fa fa-users"></i></div>
+                        <div class="kpi-top">
+                            <div class="kpi-icon"><i class="fa-solid fa-users"></i></div><i class="fa-solid fa-ellipsis"
+                                style="color:#aaa"></i>
+                        </div>
                         <p class="kpi-label">Total Customers</p>
-                        <h2 class="kpi-value" id="customerCount">0</h2>
+                        <h2 class="kpi-value" id="dashCustomers">0</h2>
                         <div class="kpi-note">Registered customers</div>
                     </div>
                     <div class="kpi">
-                        <div class="kpi-icon"><i class="fa fa-boxes-stacked"></i></div>
+                        <div class="kpi-top">
+                            <div class="kpi-icon"><i class="fa-solid fa-boxes-stacked"></i></div><i
+                                class="fa-solid fa-ellipsis" style="color:#aaa"></i>
+                        </div>
                         <p class="kpi-label">Products in Stock</p>
-                        <h2 class="kpi-value" id="stockCount">0</h2>
-                        <div class="kpi-note">Available units</div>
+                        <h2 class="kpi-value" id="dashStock">0</h2>
+                        <div class="kpi-note">Total units available</div>
                     </div>
                 </div>
 
@@ -754,61 +1051,83 @@
                     <div class="panel">
                         <div class="panel-head">
                             <div>
-                                <h5>Revenue Overview</h5>
-                                <p>Monthly completed sales</p>
+                                <h2><i class="fa-solid fa-chart-column me-2" style="color:#d99c26"></i>Revenue Overview
+                                </h2>
+                                <p>Sales revenue based on recorded orders</p>
                             </div>
+                            <select id="dashboardPeriod">
+                                <option value="all">All Records</option>
+                                <option value="30">Last 30 Days</option>
+                            </select>
                         </div>
                         <div class="chart-area"><canvas id="revenueChart"></canvas></div>
                     </div>
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Sales by Brand</h5>
+                            <div>
+                                <h2><i class="fa-solid fa-chart-pie me-2"></i>Sales by Brand</h2>
+                                <p>Distribution of units sold</p>
+                            </div>
                         </div>
                         <div class="donut-area"><canvas id="brandChart"></canvas></div>
+                        <div class="legend" id="brandLegend"></div>
                     </div>
                 </div>
 
                 <div class="bottom-grid">
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Top Selling Products</h5>
+                            <h2><i class="fa-solid fa-trophy me-2" style="color:#d99c26"></i>Top Selling Products</h2><a
+                                href="#" onclick="showPage('products');return false"
+                                style="font-size:10px;color:#333">View all →</a>
                         </div>
                         <div id="topProducts"></div>
                     </div>
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Recent Orders</h5>
+                            <h2><i class="fa-solid fa-receipt me-2"></i>Recent Orders</h2><a href="#"
+                                onclick="showPage('sales');return false" style="font-size:10px;color:#333">View all
+                                →</a>
                         </div>
                         <div id="recentOrders"></div>
                     </div>
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Inventory Alerts</h5>
+                            <h2><i class="fa-solid fa-triangle-exclamation me-2" style="color:#d99c26"></i>Inventory
+                                Alerts</h2><a href="#" onclick="showPage('products');return false"
+                                style="font-size:10px;color:#333">Products →</a>
                         </div>
                         <div id="stockAlerts"></div>
                     </div>
                 </div>
             </section>
 
-            
-            <section class="page" id="page-sales">
+            <!-- SALES / ORDERS -->
+            <section class="page-section" id="page-sales">
                 <div class="page-head">
                     <div>
                         <h1>Sales & Orders</h1>
-                        <p>Manage tire shop transactions.</p>
+                        <p>Create transactions and manage your tire shop sales records.</p>
                     </div>
-                    <button class="btn-yellow" onclick="openSale()"><i class="fa fa-plus"></i> Add Sales Record</button>
+                    <button class="btn-yellow" onclick="openSaleModal()"><i class="fa-solid fa-plus"></i> Add Sales
+                        Record</button>
                 </div>
+                <div class="notice"><b>Data-entry module:</b> Record the customer, product, quantity, payment method,
+                    and order status. The total amount is calculated automatically.</div>
                 <div class="panel">
                     <div class="toolbar">
-                        <input id="salesSearch" placeholder="Search sales..." oninput="renderSales()">
-                        <select id="salesFilter" onchange="renderSales()">
-                            <option value="">All Status</option>
-                            <option>Completed</option>
-                            <option>Pending</option>
-                            <option>Cancelled</option>
-                        </select>
-                        <button class="btn-light" onclick="exportCSV('sales')">Export CSV</button>
+                        <div class="toolbar-left">
+                            <input class="field-search" id="salesSearch"
+                                placeholder="Search order, customer, product..." oninput="renderSales()">
+                            <select id="salesStatus" onchange="renderSales()">
+                                <option value="">All statuses</option>
+                                <option>Completed</option>
+                                <option>Pending</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right"><button class="btn-light-custom" onclick="exportCSV('sales')"><i
+                                    class="fa-solid fa-download"></i> Export CSV</button></div>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -832,14 +1151,15 @@
                 </div>
             </section>
 
-        
-            <section class="page" id="page-products">
+            <!-- PRODUCTS -->
+            <section class="page-section" id="page-products">
                 <div class="page-head">
                     <div>
                         <h1>Products & Inventory</h1>
-                        <p>Manage tire products and stock.</p>
+                        <p>Manage tire brands, sizes, prices, and available stock.</p>
                     </div>
-                    <button class="btn-yellow" onclick="openProduct()"><i class="fa fa-plus"></i> Add Product</button>
+                    <button class="btn-yellow" onclick="openProductModal()"><i class="fa-solid fa-plus"></i> Add
+                        Product</button>
                 </div>
                 <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
                     <div class="kpi">
@@ -847,30 +1167,38 @@
                         <h2 class="kpi-value" id="productCount">0</h2>
                     </div>
                     <div class="kpi">
-                        <p class="kpi-label">Total Stock</p>
+                        <p class="kpi-label">Total Units in Stock</p>
                         <h2 class="kpi-value" id="productUnits">0</h2>
                     </div>
                     <div class="kpi">
                         <p class="kpi-label">Low Stock Items</p>
-                        <h2 class="kpi-value" id="lowStock">0</h2>
+                        <h2 class="kpi-value" id="lowStockCount">0</h2>
                     </div>
                 </div>
                 <div class="panel">
                     <div class="toolbar">
-                        <input id="productSearch" placeholder="Search products..." oninput="renderProducts()">
-                        <button class="btn-light" onclick="exportCSV('products')">Export CSV</button>
+                        <div class="toolbar-left">
+                            <input class="field-search" id="productSearch" placeholder="Search product or brand..."
+                                oninput="renderProducts()">
+                            <select id="stockFilter" onchange="renderProducts()">
+                                <option value="">All stock levels</option>
+                                <option value="low">Low stock (5 or less)</option>
+                                <option value="available">Available</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right"><button class="btn-light-custom" onclick="exportCSV('products')"><i
+                                    class="fa-solid fa-download"></i> Export CSV</button></div>
                     </div>
                     <div class="table-wrap">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>PRODUCT</th>
-                                    <th>BRAND</th>
-                                    <th>SIZE</th>
-                                    <th>PRICE</th>
+                                    <th>PRODUCT ID</th>
+                                    <th>PRODUCT / BRAND</th>
+                                    <th>TIRE SIZE</th>
+                                    <th>UNIT PRICE</th>
                                     <th>STOCK</th>
-                                    <th>STATUS</th>
+                                    <th>STOCK STATUS</th>
                                     <th>ACTIONS</th>
                                 </tr>
                             </thead>
@@ -880,26 +1208,28 @@
                 </div>
             </section>
 
-        
-            <section class="page" id="page-customers">
+            <!-- CUSTOMERS -->
+            <section class="page-section" id="page-customers">
                 <div class="page-head">
                     <div>
                         <h1>Customers</h1>
-                        <p>Manage customer information.</p>
+                        <p>Maintain customer information and review their purchase activity.</p>
                     </div>
-                    <button class="btn-yellow" onclick="openCustomer()"><i class="fa fa-user-plus"></i> Add
+                    <button class="btn-yellow" onclick="openCustomerModal()"><i class="fa-solid fa-user-plus"></i> Add
                         Customer</button>
                 </div>
                 <div class="panel">
                     <div class="toolbar">
-                        <input id="customerSearch" placeholder="Search customers..." oninput="renderCustomers()">
-                        <button class="btn-light" onclick="exportCSV('customers')">Export CSV</button>
+                        <div class="toolbar-left"><input class="field-search" id="customerSearch"
+                                placeholder="Search customer name, email, phone..." oninput="renderCustomers()"></div>
+                        <div class="toolbar-right"><button class="btn-light-custom" onclick="exportCSV('customers')"><i
+                                    class="fa-solid fa-download"></i> Export CSV</button></div>
                     </div>
                     <div class="table-wrap">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>ID</th>
+                                    <th>CUSTOMER ID</th>
                                     <th>NAME</th>
                                     <th>PHONE</th>
                                     <th>EMAIL</th>
@@ -914,26 +1244,26 @@
                 </div>
             </section>
 
-           
-            <section class="page" id="page-analytics">
+            <!-- ANALYTICS -->
+            <section class="page-section" id="page-analytics">
                 <div class="page-head">
                     <div>
-                        <h1>Analytics</h1>
-                        <p>Business performance and sales insights.</p>
+                        <h1>Business Analytics</h1>
+                        <p>Analyze sales, order status, and product performance.</p>
                     </div>
                 </div>
                 <div class="kpi-grid">
                     <div class="kpi">
                         <p class="kpi-label">Average Order Value</p>
-                        <h2 class="kpi-value" id="averageOrder">₱0</h2>
+                        <h2 class="kpi-value" id="avgOrder">₱0.00</h2>
                     </div>
                     <div class="kpi">
                         <p class="kpi-label">Completed Orders</p>
-                        <h2 class="kpi-value" id="completedCount">0</h2>
+                        <h2 class="kpi-value" id="completedOrders">0</h2>
                     </div>
                     <div class="kpi">
                         <p class="kpi-label">Pending Orders</p>
-                        <h2 class="kpi-value" id="pendingCount">0</h2>
+                        <h2 class="kpi-value" id="pendingOrders">0</h2>
                     </div>
                     <div class="kpi">
                         <p class="kpi-label">Units Sold</p>
@@ -943,20 +1273,20 @@
                 <div class="analytics-grid">
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Monthly Sales</h5>
+                            <h2>Monthly Revenue</h2>
                         </div>
                         <div class="chart-area"><canvas id="monthlyChart"></canvas></div>
                     </div>
                     <div class="panel">
                         <div class="panel-head">
-                            <h5>Order Status</h5>
+                            <h2>Order Status Distribution</h2>
                         </div>
                         <div class="donut-area"><canvas id="statusChart"></canvas></div>
                     </div>
                 </div>
                 <div class="panel">
                     <div class="panel-head">
-                        <h5>Product Sales Summary</h5>
+                        <h2>Product Sales Summary</h2>
                     </div>
                     <div class="table-wrap">
                         <table>
@@ -966,186 +1296,465 @@
                                     <th>BRAND</th>
                                     <th>UNITS SOLD</th>
                                     <th>REVENUE</th>
-                                    <th>STOCK</th>
+                                    <th>REMAINING STOCK</th>
                                 </tr>
                             </thead>
-                            <tbody id="summaryTable"></tbody>
+                            <tbody id="productSummaryTable"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
             <!-- REPORTS -->
-            <section class="page" id="page-reports">
+            <section class="page-section" id="page-reports">
                 <div class="page-head">
                     <div>
                         <h1>Reports</h1>
-                        <p>Business reports and downloadable records.</p>
-                    </div><button class="btn-dark" onclick="window.print()">Print Report</button>
+                        <p>Summary of recorded business transactions.</p>
+                    </div>
                 </div>
-                <div class="notice"><b>Power BI Integration:</b> This Web UI prepares and manages records. The separate
-                    Power BI dashboard will connect to your MySQL database.</div>
-                <div class="report-grid mb-3">
-                    <div class="report-stat"><small>Total Revenue</small><strong id="reportRevenue">₱0</strong></div>
+                <div class="report-grid">
+                    <div class="report-stat"><small>Total Sales Revenue</small><strong id="reportRevenue">₱0.00</strong>
+                    </div>
                     <div class="report-stat"><small>Total Orders</small><strong id="reportOrders">0</strong></div>
                     <div class="report-stat"><small>Total Customers</small><strong id="reportCustomers">0</strong></div>
                 </div>
                 <div class="panel">
-                    <h5>Export Data</h5><br>
-                    <button class="btn-yellow" onclick="exportCSV('sales')">Export Sales</button>
-                    <button class="btn-yellow" onclick="exportCSV('products')">Export Products</button>
-                    <button class="btn-yellow" onclick="exportCSV('customers')">Export Customers</button>
+                    <div class="panel-head">
+                        <h2>Export Data</h2>
+                    </div>
+                    <p style="font-size:11px;color:#888">Download your records as CSV files for spreadsheet use or Power
+                        BI import.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn-yellow" onclick="exportCSV('sales')"><i class="fa-solid fa-download"></i>
+                            Export Sales</button>
+                        <button class="btn-light-custom" onclick="exportCSV('products')"><i
+                                class="fa-solid fa-download"></i> Export Products</button>
+                        <button class="btn-light-custom" onclick="exportCSV('customers')"><i
+                                class="fa-solid fa-download"></i> Export Customers</button>
+                    </div>
                 </div>
             </section>
 
-           
-            <section class="page" id="page-settings">
+            <!-- DATABASE STRUCTURE -->
+            <section class="page-section" id="page-database">
+                <div class="page-head">
+                    <div>
+                        <h1>Required Database Data</h1>
+                        <p>MySQL table structure for InTIRE and Power BI integration.</p>
+                    </div>
+                    <span class="status">4 Required Tables</span>
+                </div>
+
+                <div class="notice">
+                    <b>Data Flow:</b> Web UI → MySQL Database → Power BI.
+                    These tables contain the required information for recording transactions and generating business
+                    reports.
+                </div>
+
+                <!-- A. SALES TABLE -->
+                <div class="panel database-table">
+                    <div class="panel-head">
+                        <div>
+                            <h2><i class="fa-solid fa-receipt me-2"></i>A. Sales Table</h2>
+                            <p>Main transaction data used to calculate sales metrics.</p>
+                        </div>
+                        <span class="status">Main Table</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>COLUMN</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>SAMPLE DATA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>OrderID</b></td>
+                                    <td>Unique transaction ID</td>
+                                    <td>1001</td>
+                                </tr>
+                                <tr>
+                                    <td><b>OrderDate</b></td>
+                                    <td>Date of transaction</td>
+                                    <td>2026-01-15</td>
+                                </tr>
+                                <tr>
+                                    <td><b>CustomerID</b></td>
+                                    <td>Customer identifier</td>
+                                    <td>C001</td>
+                                </tr>
+                                <tr>
+                                    <td><b>ProductID</b></td>
+                                    <td>Product identifier</td>
+                                    <td>P001</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Quantity</b></td>
+                                    <td>Number of products purchased</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td><b>UnitPrice</b></td>
+                                    <td>Price per product</td>
+                                    <td>₱250</td>
+                                </tr>
+                                <tr>
+                                    <td><b>TotalAmount</b></td>
+                                    <td>Quantity × UnitPrice</td>
+                                    <td>₱1,250</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Region</b></td>
+                                    <td>Customer's location</td>
+                                    <td>Batangas</td>
+                                </tr>
+                                <tr>
+                                    <td><b>PaymentMethod</b></td>
+                                    <td>Payment type</td>
+                                    <td>Cash</td>
+                                </tr>
+                                <tr>
+                                    <td><b>OrderStatus</b></td>
+                                    <td>Transaction status</td>
+                                    <td>Completed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- B. CUSTOMER TABLE -->
+                <div class="panel database-table">
+                    <div class="panel-head">
+                        <div>
+                            <h2><i class="fa-solid fa-users me-2"></i>B. Customer Table</h2>
+                            <p>Stores customer information and location details.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>COLUMN</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>SAMPLE DATA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>CustomerID</b></td>
+                                    <td>Unique customer ID</td>
+                                    <td>C001</td>
+                                </tr>
+                                <tr>
+                                    <td><b>CustomerName</b></td>
+                                    <td>Customer name</td>
+                                    <td>Juan Dela Cruz</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Gender</b></td>
+                                    <td>Customer gender</td>
+                                    <td>Male</td>
+                                </tr>
+                                <tr>
+                                    <td><b>City</b></td>
+                                    <td>Customer's city</td>
+                                    <td>Tanauan</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Region</b></td>
+                                    <td>Customer's region</td>
+                                    <td>CALABARZON</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- C. PRODUCT TABLE -->
+                <div class="panel database-table">
+                    <div class="panel-head">
+                        <div>
+                            <h2><i class="fa-solid fa-box me-2"></i>C. Product Table</h2>
+                            <p>Stores product information for category, brand, and price analysis.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>COLUMN</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>SAMPLE DATA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>ProductID</b></td>
+                                    <td>Unique product ID</td>
+                                    <td>P001</td>
+                                </tr>
+                                <tr>
+                                    <td><b>ProductName</b></td>
+                                    <td>Product name</td>
+                                    <td>Wireless Mouse</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Category</b></td>
+                                    <td>Product category</td>
+                                    <td>Electronics</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Brand</b></td>
+                                    <td>Product brand</td>
+                                    <td>Logitech</td>
+                                </tr>
+                                <tr>
+                                    <td><b>UnitPrice</b></td>
+                                    <td>Product price</td>
+                                    <td>₱250</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- D. DATE TABLE -->
+                <div class="panel database-table">
+                    <div class="panel-head">
+                        <div>
+                            <h2><i class="fa-solid fa-calendar-days me-2"></i>D. Date Table</h2>
+                            <p>Calendar table for time-based analysis in Power BI.</p>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>COLUMN</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>SAMPLE DATA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><b>Date</b></td>
+                                    <td>Calendar date</td>
+                                    <td>2026-01-15</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Month</b></td>
+                                    <td>Month name</td>
+                                    <td>January</td>
+                                </tr>
+                                <tr>
+                                    <td><b>MonthNumber</b></td>
+                                    <td>Month number</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Quarter</b></td>
+                                    <td>Business quarter</td>
+                                    <td>Q1</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Year</b></td>
+                                    <td>Calendar year</td>
+                                    <td>2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- POWER BI RELATIONSHIPS -->
+                <div class="panel">
+                    <div class="panel-head">
+                        <h2>Suggested Power BI Relationships</h2>
+                    </div>
+                    <div class="relationship-list">
+                        <b>Sales → Customer:</b> Connect using CustomerID.<br>
+                        <b>Sales → Product:</b> Connect using ProductID.<br>
+                        <b>Sales → Date:</b> Connect OrderDate to the Date field.
+                    </div>
+                    <p class="database-intro mt-3">
+                        These relationships allow Power BI to analyze sales by customer, product, region, and time.
+                    </p>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page-section" id="page-settings">
                 <div class="page-head">
                     <div>
                         <h1>Settings</h1>
-                        <p>System information and data management.</p>
+                        <p>Manage your application preferences and data.</p>
                     </div>
                 </div>
                 <div class="panel">
                     <div class="settings-row">
-                        <div><b>Application</b><small>InTIRE Tire Shop System</small></div><span
-                            class="status">Active</span>
+                        <div><b>Application</b><small>InTIRE Tire Shop Management System</small></div>
+                        <span class="status">Demo Version</span>
                     </div>
                     <div class="settings-row">
-                        <div><b>Storage</b><small>Browser localStorage (demo)</small></div><span
-                            class="status pending">Not connected to MySQL</span>
+                        <div><b>Data Storage</b><small>Records are currently saved in this browser using
+                                localStorage.</small></div>
+                        <span class="status pending">Local Storage</span>
                     </div>
                     <div class="settings-row">
-                        <div><b>Power BI</b><small>Separate integration required</small></div><span
-                            class="status pending">Pending</span>
+                        <div><b>MySQL Database</b><small>Database connection is not yet configured.</small></div>
+                        <span class="status pending">Not Connected</span>
                     </div>
                     <div class="settings-row">
-                        <div><b>Currency</b><small>Philippine Peso</small></div><b>PHP ₱</b>
+                        <div><b>Power BI</b><small>Connect the MySQL database to Power BI for reporting.</small></div>
+                        <span class="status pending">Pending Integration</span>
                     </div>
-                </div>
-                <div class="panel">
-                    <h5>Demo Data</h5>
-                    <p class="text-muted small">Reset the sample records saved in this browser.</p>
-                    <button class="btn-dark" onclick="resetData()">Reset Demo Data</button>
+                    <div class="settings-row">
+                        <div><b>Reset Demo Data</b><small>Restore the original sample records in this browser.</small>
+                        </div>
+                        <button class="btn-light-custom" onclick="resetDemoData()">Reset Data</button>
+                    </div>
                 </div>
             </section>
 
-            <footer class="footer">© 2026 InTIRE Tire Shop System. All Rights Reserved.</footer>
+            <div class="footer">© 2026 InTIRE Business Intelligence. All rights reserved.</div>
         </div>
     </main>
 
-    
-    <div class="modal-bg" id="saleModal">
+    <!-- SALES MODAL -->
+    <div class="modal-backdrop-custom" id="saleModal">
         <div class="modal-card">
-            <div class="modal-head">
-                <h4 id="saleTitle">Add Sales Record</h4><button class="close"
-                    onclick="closeModal('saleModal')">✕</button>
+            <div class="modal-title">
+                <h3 id="saleModalTitle">Add Sales Record</h3>
+                <button class="close-btn" onclick="closeModal('saleModal')"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="saleForm">
-                <input type="hidden" id="saleId">
+                <input type="hidden" id="saleEditId">
                 <div class="form-grid">
-                    <div class="form-group"><label>Customer</label><select class="form-control" id="saleCustomer"
-                            required></select></div>
-                    <div class="form-group"><label>Product</label><select class="form-control" id="saleProduct"
-                            required></select></div>
-                    <div class="form-group"><label>Order Date</label><input type="date" class="form-control"
+                    <div class="form-group"><label>Order Date</label><input type="date" class="form-control-custom"
                             id="saleDate" required></div>
-                    <div class="form-group"><label>Quantity</label><input type="number" min="1" class="form-control"
-                            id="saleQty" value="1" required></div>
-                    <div class="form-group"><label>Payment Method</label><select class="form-control" id="salePayment">
+                    <div class="form-group"><label>Customer</label><select class="form-control-custom" id="saleCustomer"
+                            required></select></div>
+                    <div class="form-group"><label>Product</label><select class="form-control-custom" id="saleProduct"
+                            required></select></div>
+                    <div class="form-group"><label>Quantity</label><input type="number" min="1"
+                            class="form-control-custom" id="saleQty" value="1" required oninput="updateSaleTotal()">
+                    </div>
+                    <div class="form-group"><label>Payment Method</label><select class="form-control-custom"
+                            id="salePayment" required>
                             <option>Cash</option>
                             <option>GCash</option>
                             <option>Card</option>
                             <option>Bank Transfer</option>
                         </select></div>
-                    <div class="form-group"><label>Status</label><select class="form-control" id="saleStatus">
+                    <div class="form-group"><label>Order Status</label><select class="form-control-custom"
+                            id="saleStatus" required>
                             <option>Completed</option>
                             <option>Pending</option>
                             <option>Cancelled</option>
                         </select></div>
                 </div>
-                <p class="notice mt-3" id="saleTotal">Total: ₱0.00</p>
-                <div class="form-actions"><button type="button" class="btn-light"
-                        onclick="closeModal('saleModal')">Cancel</button><button class="btn-yellow">Save Record</button>
+                <p id="saleTotalPreview" class="notice mt-3">Select a product and quantity to calculate the total.</p>
+                <div class="form-actions">
+                    <button type="button" class="btn-light-custom" onclick="closeModal('saleModal')">Cancel</button>
+                    <button type="submit" class="btn-yellow">Save Record</button>
                 </div>
             </form>
         </div>
     </div>
 
-
-    <div class="modal-bg" id="productModal">
+    <!-- PRODUCT MODAL -->
+    <div class="modal-backdrop-custom" id="productModal">
         <div class="modal-card">
-            <div class="modal-head">
-                <h4 id="productTitle">Add Product</h4><button class="close"
-                    onclick="closeModal('productModal')">✕</button>
+            <div class="modal-title">
+                <h3 id="productModalTitle">Add Product</h3>
+                <button class="close-btn" onclick="closeModal('productModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="productForm">
-                <input type="hidden" id="productId">
+                <input type="hidden" id="productEditId">
                 <div class="form-grid">
-                    <div class="form-group"><label>Product Name</label><input class="form-control" id="productName"
+                    <div class="form-group"><label>Product Name</label><input class="form-control-custom"
+                            id="productName" required></div>
+                    <div class="form-group"><label>Brand</label><input class="form-control-custom" id="productBrand"
                             required></div>
-                    <div class="form-group"><label>Brand</label><select class="form-control" id="productBrand">
-                            <option>Michelin</option>
-                            <option>Bridgestone</option>
-                            <option>Yokohama</option>
-                            <option>Dunlop</option>
-                            <option>Goodyear</option>
-                            <option>Other</option>
-                        </select></div>
-                    <div class="form-group"><label>Tire Size</label><input class="form-control" id="productSize"
-                            placeholder="R17" required></div>
-                    <div class="form-group"><label>Unit Price</label><input class="form-control" type="number" min="0"
-                            id="productPrice" required></div>
-                    <div class="form-group"><label>Stock Quantity</label><input class="form-control" type="number"
-                            min="0" id="productStock" required></div>
+                    <div class="form-group"><label>Tire Size</label><input class="form-control-custom" id="productSize"
+                            placeholder="e.g. R17" required></div>
+                    <div class="form-group"><label>Unit Price (₱)</label><input type="number" min="0" step="0.01"
+                            class="form-control-custom" id="productPrice" required></div>
+                    <div class="form-group"><label>Stock Quantity</label><input type="number" min="0"
+                            class="form-control-custom" id="productStock" required></div>
+                    <div class="form-group"><label>Reorder Level</label><input type="number" min="0"
+                            class="form-control-custom" id="productReorder" value="5"></div>
                 </div>
-                <div class="form-actions"><button type="button" class="btn-light"
-                        onclick="closeModal('productModal')">Cancel</button><button class="btn-yellow">Save
-                        Product</button></div>
+                <div class="form-actions">
+                    <button type="button" class="btn-light-custom" onclick="closeModal('productModal')">Cancel</button>
+                    <button type="submit" class="btn-yellow">Save Product</button>
+                </div>
             </form>
         </div>
     </div>
 
-  
-    <div class="modal-bg" id="customerModal">
+    <!-- CUSTOMER MODAL -->
+    <div class="modal-backdrop-custom" id="customerModal">
         <div class="modal-card">
-            <div class="modal-head">
-                <h4 id="customerTitle">Add Customer</h4><button class="close"
-                    onclick="closeModal('customerModal')">✕</button>
+            <div class="modal-title">
+                <h3 id="customerModalTitle">Add Customer</h3>
+                <button class="close-btn" onclick="closeModal('customerModal')"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="customerForm">
-                <input type="hidden" id="customerId">
+                <input type="hidden" id="customerEditId">
                 <div class="form-grid">
-                    <div class="form-group"><label>Full Name</label><input class="form-control" id="customerName"
-                            required></div>
-                    <div class="form-group"><label>Phone Number</label><input class="form-control" id="customerPhone"
-                            required></div>
-                    <div class="form-group"><label>Email</label><input class="form-control" type="email"
+                    <div class="form-group"><label>Customer Name</label><input class="form-control-custom"
+                            id="customerName" required></div>
+                    <div class="form-group"><label>Phone Number</label><input class="form-control-custom"
+                            id="customerPhone" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" class="form-control-custom"
                             id="customerEmail"></div>
-                    <div class="form-group"><label>Address</label><input class="form-control" id="customerAddress">
-                    </div>
+                    <div class="form-group"><label>Address</label><input class="form-control-custom"
+                            id="customerAddress"></div>
                 </div>
-                <div class="form-actions"><button type="button" class="btn-light"
-                        onclick="closeModal('customerModal')">Cancel</button><button class="btn-yellow">Save
-                        Customer</button></div>
+                <div class="form-actions">
+                    <button type="button" class="btn-light-custom" onclick="closeModal('customerModal')">Cancel</button>
+                    <button type="submit" class="btn-yellow">Save Customer</button>
+                </div>
             </form>
         </div>
     </div>
 
     <script>
-        const KEY = 'intire_demo_data';
+        const STORAGE_KEY = 'intire_business_dashboard_v1';
+
+        function peso(value) {
+            return '₱' + Number(value || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function today() {
+            return new Date().toISOString().slice(0, 10);
+        }
+        function uid(prefix) {
+            return prefix + String(Date.now()).slice(-6);
+        }
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
         const seed = {
             customers: [
-                { id: 'C001', name: 'Juan Dela Cruz', phone: '09171234567', email: 'juan@email.com', address: 'San Pablo, Laguna' },
+                { id: 'C001', name: 'Juan Dela Cruz', phone: '09171234567', email: 'juan@email.com', address: 'San Pablo City, Laguna' },
                 { id: 'C002', name: 'Maria Santos', phone: '09181234567', email: 'maria@email.com', address: 'Calauan, Laguna' },
                 { id: 'C003', name: 'Pedro Reyes', phone: '09191234567', email: 'pedro@email.com', address: 'Nagcarlan, Laguna' },
                 { id: 'C004', name: 'Ana Villanueva', phone: '09201234567', email: 'ana@email.com', address: 'Alaminos, Laguna' }
             ],
             products: [
-                { id: 'P001', name: 'Michelin Tire', brand: 'Michelin', size: 'R17', price: 3000, stock: 18 },
-                { id: 'P002', name: 'Bridgestone Tire', brand: 'Bridgestone', size: 'R16', price: 2800, stock: 12 },
-                { id: 'P003', name: 'Yokohama Tire', brand: 'Yokohama', size: 'R15', price: 2700, stock: 4 },
-                { id: 'P004', name: 'Dunlop Tire', brand: 'Dunlop', size: 'R17', price: 2900, stock: 9 }
+                { id: 'P001', name: 'Michelin Tire', brand: 'Michelin', size: 'R17', price: 3000, stock: 18, reorder: 5 },
+                { id: 'P002', name: 'Bridgestone Tire', brand: 'Bridgestone', size: 'R16', price: 2800, stock: 12, reorder: 5 },
+                { id: 'P003', name: 'Yokohama Tire', brand: 'Yokohama', size: 'R15', price: 2700, stock: 4, reorder: 5 },
+                { id: 'P004', name: 'Dunlop Tire', brand: 'Dunlop', size: 'R17', price: 2900, stock: 9, reorder: 5 },
+                { id: 'P005', name: 'Goodyear Tire', brand: 'Goodyear', size: 'R16', price: 2600, stock: 15, reorder: 5 }
             ],
             sales: [
                 { id: '1001', date: '2026-12-10', customerId: 'C001', productId: 'P001', qty: 4, price: 3000, payment: 'Cash', status: 'Completed' },
@@ -1155,181 +1764,544 @@
             ]
         };
 
-        let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(seed);
-        let charts = {};
-        const $ = id => document.getElementById(id);
-        const money = n => '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-        const customer = id => db.customers.find(x => x.id === id);
-        const product = id => db.products.find(x => x.id === id);
-        const productLabel = id => { let p = product(id); return p ? p.name + ' (' + p.size + ')' : 'Unknown' };
-        const amount = s => Number(s.qty) * Number(s.price);
-        function save() { localStorage.setItem(KEY, JSON.stringify(db)) }
-        function closeModal(id) { $(id).classList.remove('show') }
-        function openModal(id) { $(id).classList.add('show') }
-        function showPage(name) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            $('page-' + name).classList.add('active');
-            document.querySelectorAll('[data-page]').forEach(a => a.classList.toggle('active', a.dataset.page === name));
-            if (name === 'analytics') renderAnalytics();
-            if (name === 'reports') renderReports();
+        function loadDB() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(seed)) }
+            catch (e) { return JSON.parse(JSON.stringify(seed)) }
         }
-        document.querySelectorAll('[data-page]').forEach(a => a.onclick = e => { e.preventDefault(); showPage(a.dataset.page) });
+        let db = loadDB(), charts = {};
 
-        function chart(id, type, labels, datasets, options = {}) {
+        function saveDB() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        }
+        function customerName(id) {
+            return db.customers.find(x => x.id === id)?.name || 'Unknown Customer';
+        }
+        function product(id) {
+            return db.products.find(x => x.id === id);
+        }
+        function productName(id) {
+            let p = product(id);
+            return p ? p.name + ' (' + p.size + ')' : 'Deleted product';
+        }
+        function total(s) {
+            return Number(s.qty) * Number(s.price);
+        }
+        function statusClass(s) {
+            return s === 'Completed' ? '' : s === 'Pending' ? 'pending' : 'cancelled';
+        }
+
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(x => x.classList.remove('active'));
+            const target = document.getElementById('page-' + page);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('[data-page]').forEach(x => {
+                x.classList.toggle('active', x.dataset.page === page);
+            });
+
+            if (page === 'analytics') renderAnalytics();
+            if (page === 'reports') renderReports();
+            window.scrollTo(0, 0);
+        }
+
+        document.querySelectorAll('[data-page]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                showPage(a.dataset.page);
+            });
+        });
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('show');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('show');
+        }
+        function refreshAll() {
+            saveDB();
+            renderAll();
+        }
+        function renderAll() {
+            renderDashboard();
+            renderSales();
+            renderProducts();
+            renderCustomers();
+            renderAnalytics();
+            renderReports();
+        }
+
+        function drawChart(id, type, labels, datasets, extra = {}) {
+            let el = document.getElementById(id);
+            if (!el) return;
             if (charts[id]) charts[id].destroy();
-            charts[id] = new Chart($(id), { type, data: { labels, datasets }, options: { responsive: true, maintainAspectRatio: false, ...options } });
+            charts[id] = new Chart(el, {
+                type,
+                data: { labels, datasets },
+                options: { responsive: true, maintainAspectRatio: false, ...extra }
+            });
         }
 
         function renderDashboard() {
-            let completed = db.sales.filter(s => s.status === 'Completed');
-            let revenue = completed.reduce((a, s) => a + amount(s), 0);
-            $('revenue').textContent = money(revenue);
-            $('orders').textContent = db.sales.length;
-            $('customerCount').textContent = db.customers.length;
-            $('stockCount').textContent = db.products.reduce((a, p) => a + Number(p.stock), 0);
+            const completed = db.sales.filter(s => s.status === 'Completed');
+            const revenue = completed.reduce((a, s) => a + total(s), 0);
 
-            let months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            let values = Array(12).fill(0);
-            completed.forEach(s => { let d = new Date(s.date + 'T00:00:00'); if (!isNaN(d)) values[d.getMonth()] += amount(s) });
-            chart('revenueChart', 'line', months, [{ label: 'Revenue', data: values, borderColor: '#e8a62b', backgroundColor: 'rgba(245,189,53,.18)', fill: true, tension: .4, borderWidth: 3 }], { plugins: { legend: { display: false } } });
+            document.getElementById('dashRevenue').textContent = peso(revenue);
+            document.getElementById('dashOrders').textContent = db.sales.length;
+            document.getElementById('dashCustomers').textContent = db.customers.length;
+            document.getElementById('dashStock').textContent = db.products.reduce((a, p) => a + Number(p.stock), 0);
 
-            let brands = {};
-            completed.forEach(s => { let p = product(s.productId); if (p) brands[p.brand] = (brands[p.brand] || 0) + Number(s.qty) });
-            let entries = Object.entries(brands);
-            chart('brandChart', 'doughnut', entries.map(x => x[0]), [{ data: entries.map(x => x[1]), backgroundColor: ['#f4a126', '#ffd34f', '#222', '#aaa', '#c88'] }], { cutout: '68%', plugins: { legend: { position: 'bottom' } } });
+            const brandTotals = {};
+            db.sales.filter(s => s.status === 'Completed').forEach(s => {
+                let p = product(s.productId);
+                if (p) brandTotals[p.brand] = (brandTotals[p.brand] || 0) + Number(s.qty);
+            });
 
-            let top = {};
-            completed.forEach(s => top[s.productId] = (top[s.productId] || 0) + Number(s.qty));
-            $('topProducts').innerHTML = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([id, q]) => `<div class="item-row"><div class="item-icon"><i class="fa fa-circle-dot"></i></div><div class="item-info"><b>${safe(productLabel(id))}</b><small>${safe(product(id)?.brand || '')}</small></div><span class="item-price">${q} sold</span></div>`).join('') || 'No sales yet.';
+            const brands = Object.entries(brandTotals).sort((a, b) => b[1] - a[1]);
+            const colors = ['#f4a126', '#ffd34f', '#242424', '#bcbcbc', '#e6a5a5', '#8da8c8'];
 
-            $('recentOrders').innerHTML = [...db.sales].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4).map(s => `<div class="item-row"><div class="item-icon"><i class="fa fa-receipt"></i></div><div class="item-info"><b>${safe(customer(s.customerId)?.name || 'Unknown')}</b><small>#${s.id} · ${s.date}</small></div><span class="item-price">${money(amount(s))}</span></div>`).join('') || 'No orders yet.';
+            drawChart('brandChart', 'doughnut', brands.map(x => x[0]), [
+                { label: 'Units sold', data: brands.map(x => x[1]), backgroundColor: colors, borderColor: '#fff', borderWidth: 3 }
+            ], { cutout: '70%', plugins: { legend: { display: false } } });
 
-            let low = db.products.filter(p => p.stock <= 5);
-            $('stockAlerts').innerHTML = low.map(p => `<div class="item-row"><div class="item-icon"><i class="fa fa-triangle-exclamation"></i></div><div class="item-info"><b>${safe(p.name)}</b><small>${safe(p.brand)}</small></div><span class="status pending">${p.stock} left</span></div>`).join('') || 'No low-stock products.';
+            document.getElementById('brandLegend').innerHTML = brands.length ?
+                brands.slice(0, 4).map((x, i) => `<div class="legend-item"><span class="dot" style="background:${colors[i % colors.length]}"></span>${escapeHTML(x[0])}<b>${x[1]}</b></div>`).join('') :
+                '<small style="color:#999">No completed sales yet.</small>';
+
+            const top = {};
+            db.sales.filter(s => s.status === 'Completed').forEach(s => {
+                top[s.productId] = (top[s.productId] || 0) + Number(s.qty);
+            });
+            const topRows = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 4);
+
+            document.getElementById('topProducts').innerHTML = topRows.length ?
+                topRows.map(([id, q]) => {
+                    let p = product(id);
+                    return `<div class="list-row"><div class="mini-icon"><i class="fa-solid fa-circle-dot"></i></div><div class="row-info"><b>${escapeHTML(p?.name || 'Product')}</b><small>${escapeHTML(p?.brand || '')} ${escapeHTML(p?.size || '')}</small></div><div class="row-value">${q} sold</div></div>`;
+                }).join('') :
+                '<div class="empty-state">No product sales recorded.</div>';
+
+            const recent = [...db.sales].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+            document.getElementById('recentOrders').innerHTML = recent.length ?
+                recent.map(s => `<div class="list-row"><div class="mini-icon"><i class="fa-solid fa-receipt"></i></div><div class="row-info"><b>${escapeHTML(customerName(s.customerId))}</b><small>#${escapeHTML(s.id)} · ${escapeHTML(s.date)}</small></div><div class="row-value">${peso(total(s))}<small><span class="status ${statusClass(s.status)}">${escapeHTML(s.status)}</span></small></div></div>`).join('') :
+                '<div class="empty-state">No orders recorded.</div>';
+
+            const alerts = db.products.filter(p => Number(p.stock) <= Number(p.reorder));
+            document.getElementById('stockAlerts').innerHTML = alerts.length ?
+                alerts.map(p => `<div class="list-row"><div class="mini-icon" style="color:#bd8419"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="row-info"><b>${escapeHTML(p.name)}</b><small>${escapeHTML(p.brand)} · ${escapeHTML(p.size)}</small></div><span class="status pending">${p.stock} left</span></div>`).join('') :
+                '<div class="empty-state"><i class="fa-solid fa-circle-check"></i><br>All products are above reorder level.</div>';
+
+            const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthly = Array(12).fill(0);
+            completed.forEach(s => {
+                let d = new Date(s.date + 'T00:00:00');
+                if (!isNaN(d)) monthly[d.getMonth()] += total(s);
+            });
+
+            drawChart('revenueChart', 'line', labels, [
+                { label: 'Revenue', data: monthly, borderColor: '#e9a62d', backgroundColor: 'rgba(245,189,53,.17)', fill: true, tension: .4, borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: '#e9a62d' }
+            ], {
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f1f1f1' }, ticks: { font: { size: 9 }, callback: v => '₱' + Number(v).toLocaleString() } },
+                    x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                }
+            });
         }
 
         function renderSales() {
-            let q = ($('salesSearch')?.value || '').toLowerCase(), filter = $('salesFilter')?.value || '';
-            let rows = db.sales.filter(s => (!filter || s.status === filter) && [s.id, s.date, customer(s.customerId)?.name, productLabel(s.productId), s.payment].join(' ').toLowerCase().includes(q));
-            $('salesTable').innerHTML = rows.map(s => `<tr>
- <td>#${s.id}</td><td>${s.date}</td><td>${safe(customer(s.customerId)?.name)}</td>
- <td>${safe(productLabel(s.productId))}</td><td>${s.qty}</td><td>${money(s.price)}</td><td><b>${money(amount(s))}</b></td>
- <td>${safe(s.payment)}</td><td><span class="status ${s.status === 'Pending' ? 'pending' : s.status === 'Cancelled' ? 'cancelled' : ''}">${s.status}</span></td>
- <td><div class="actions"><button class="edit" onclick="editSale('${s.id}')"><i class="fa fa-pen"></i></button><button class="delete" onclick="deleteSale('${s.id}')"><i class="fa fa-trash"></i></button></div></td></tr>`).join('') || '<tr><td colspan="10">No records found.</td></tr>';
+            const q = (document.getElementById('salesSearch')?.value || '').toLowerCase();
+            const st = document.getElementById('salesStatus')?.value || '';
+
+            const rows = db.sales.filter(s =>
+                (!st || s.status === st) &&
+                [s.id, s.date, customerName(s.customerId), productName(s.productId), s.payment, s.status].join(' ').toLowerCase().includes(q)
+            ).sort((a, b) => b.date.localeCompare(a.date));
+
+            document.getElementById('salesTable').innerHTML = rows.length ?
+                rows.map(s => `<tr>
+   <td>#${escapeHTML(s.id)}</td>
+   <td>${escapeHTML(s.date)}</td>
+   <td>${escapeHTML(customerName(s.customerId))}</td>
+   <td>${escapeHTML(productName(s.productId))}</td>
+   <td>${s.qty}</td>
+   <td>${peso(s.price)}</td>
+   <td><b>${peso(total(s))}</b></td>
+   <td>${escapeHTML(s.payment)}</td>
+   <td><span class="status ${statusClass(s.status)}">${escapeHTML(s.status)}</span></td>
+   <td><div class="table-actions">
+    <button class="icon-btn edit" title="Edit" onclick="editSale('${s.id}')"><i class="fa-solid fa-pen"></i></button>
+    <button class="icon-btn delete" title="Delete" onclick="deleteSale('${s.id}')"><i class="fa-solid fa-trash"></i></button>
+   </div></td>
+  </tr>`).join('') :
+                '<tr><td colspan="10"><div class="empty-state">No sales records found.</div></td></tr>';
         }
 
-        function openSale(id = '') {
-            $('saleForm').reset(); $('saleId').value = id;
-            $('saleDate').value = new Date().toISOString().slice(0, 10);
-            $('saleCustomer').innerHTML = db.customers.map(c => `<option value="${c.id}">${safe(c.name)}</option>`).join('');
-            $('saleProduct').innerHTML = db.products.map(p => `<option value="${p.id}">${safe(p.name)} (${p.size}) - ${money(p.price)}</option>`).join('');
-            $('saleTitle').textContent = id ? 'Edit Sales Record' : 'Add Sales Record';
-            if (id) { let s = db.sales.find(x => x.id === id); $('saleCustomer').value = s.customerId; $('saleProduct').value = s.productId; $('saleDate').value = s.date; $('saleQty').value = s.qty; $('salePayment').value = s.payment; $('saleStatus').value = s.status }
-            updateTotal(); openModal('saleModal');
-        }
-        function editSale(id) { openSale(id) }
-        function updateTotal() { let p = product($('saleProduct').value); $('saleTotal').textContent = p ? 'Total Amount: ' + money(p.price * Number($('saleQty').value || 0)) : 'Choose a product.' }
-        $('saleProduct').addEventListener('change', updateTotal);
-        $('saleQty').addEventListener('input', updateTotal);
+        function openSaleModal(id = null) {
+            document.getElementById('saleForm').reset();
+            document.getElementById('saleEditId').value = id || '';
+            document.getElementById('saleDate').value = today();
 
-        $('saleForm').onsubmit = e => {
+            document.getElementById('saleCustomer').innerHTML =
+                '<option value="">Select customer</option>' +
+                db.customers.map(c => `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join('');
+
+            document.getElementById('saleProduct').innerHTML =
+                '<option value="">Select product</option>' +
+                db.products.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (${escapeHTML(p.size)}) - ${peso(p.price)} · Stock: ${p.stock}</option>`).join('');
+
+            document.getElementById('saleModalTitle').textContent = id ? 'Edit Sales Record' : 'Add Sales Record';
+
+            if (id) {
+                let s = db.sales.find(x => x.id === id);
+                if (s) {
+                    document.getElementById('saleCustomer').value = s.customerId;
+                    document.getElementById('saleProduct').value = s.productId;
+                    document.getElementById('saleDate').value = s.date;
+                    document.getElementById('saleQty').value = s.qty;
+                    document.getElementById('salePayment').value = s.payment;
+                    document.getElementById('saleStatus').value = s.status;
+                }
+            }
+            updateSaleTotal();
+            openModal('saleModal');
+        }
+
+        function updateSaleTotal() {
+            let p = product(document.getElementById('saleProduct').value);
+            let q = Number(document.getElementById('saleQty').value || 0);
+            document.getElementById('saleTotalPreview').textContent = p ?
+                `Unit price: ${peso(p.price)} × ${q} = ${peso(p.price * q)}. Available stock: ${p.stock} units.` :
+                'Select a product and quantity to calculate the total.';
+        }
+
+        document.getElementById('saleProduct').addEventListener('change', updateSaleTotal);
+
+        document.getElementById('saleForm').addEventListener('submit', e => {
             e.preventDefault();
-            let id = $('saleId').value, p = product($('saleProduct').value), qty = Number($('saleQty').value);
-            if (!p || qty < 1) return alert('Select a valid product and quantity.');
-            let old = db.sales.find(s => s.id === id);
-            let previous = old && old.status !== 'Cancelled' && old.productId === p.id ? Number(old.qty) : 0;
-            if ($('saleStatus').value !== 'Cancelled' && qty > p.stock + previous) return alert('Not enough stock available.');
-            let data = { date: $('saleDate').value, customerId: $('saleCustomer').value, productId: p.id, qty, price: Number(p.price), payment: $('salePayment').value, status: $('saleStatus').value };
-            if (old) Object.assign(old, data); else db.sales.push({ id: String(Math.max(1000, ...db.sales.map(s => Number(s.id) || 1000)) + 1), ...data });
-            closeModal('saleModal'); refresh();
-        };
-        function deleteSale(id) { if (confirm('Delete this sales record?')) { db.sales = db.sales.filter(s => s.id !== id); refresh() } }
+
+            let id = document.getElementById('saleEditId').value;
+            let p = product(document.getElementById('saleProduct').value);
+            let qty = Number(document.getElementById('saleQty').value);
+            let existing = id ? db.sales.find(s => s.id === id) : null;
+
+            if (!p) { alert('Please select a valid product.'); return }
+            if (!db.customers.some(c => c.id === document.getElementById('saleCustomer').value)) {
+                alert('Please select a valid customer.'); return;
+            }
+            if (qty < 1) { alert('Quantity must be at least 1.'); return }
+
+            let oldReserved = existing && existing.status !== 'Cancelled' ? Number(existing.qty) : 0;
+            if (document.getElementById('saleStatus').value !== 'Cancelled' && qty > Number(p.stock) + oldReserved) {
+                alert('Not enough stock available for this quantity.'); return;
+            }
+
+            if (existing) {
+                existing.date = document.getElementById('saleDate').value;
+                existing.customerId = document.getElementById('saleCustomer').value;
+                existing.productId = p.id;
+                existing.qty = qty;
+                existing.price = Number(p.price);
+                existing.payment = document.getElementById('salePayment').value;
+                existing.status = document.getElementById('saleStatus').value;
+            } else {
+                db.sales.push({
+                    id: String(Math.max(1000, ...db.sales.map(s => Number(s.id) || 1000)) + 1),
+                    date: document.getElementById('saleDate').value,
+                    customerId: document.getElementById('saleCustomer').value,
+                    productId: p.id,
+                    qty,
+                    price: Number(p.price),
+                    payment: document.getElementById('salePayment').value,
+                    status: document.getElementById('saleStatus').value
+                });
+            }
+
+            closeModal('saleModal');
+            refreshAll();
+        });
+
+        function editSale(id) { openSaleModal(id) }
+        function deleteSale(id) {
+            if (confirm('Delete this sales record?')) {
+                db.sales = db.sales.filter(s => s.id !== id);
+                refreshAll();
+            }
+        }
 
         function renderProducts() {
-            let q = ($('productSearch')?.value || '').toLowerCase();
-            let rows = db.products.filter(p => (p.name + p.brand + p.size + p.id).toLowerCase().includes(q));
-            $('productCount').textContent = db.products.length;
-            $('productUnits').textContent = db.products.reduce((a, p) => a + Number(p.stock), 0);
-            $('lowStock').textContent = db.products.filter(p => p.stock <= 5).length;
-            $('productsTable').innerHTML = rows.map(p => `<tr><td>${p.id}</td><td><b>${safe(p.name)}</b></td><td>${safe(p.brand)}</td><td>${safe(p.size)}</td><td>${money(p.price)}</td><td>${p.stock}</td><td><span class="status ${p.stock <= 5 ? 'pending' : ''}">${p.stock <= 5 ? 'Low Stock' : 'Available'}</span></td><td><div class="actions"><button class="edit" onclick="editProduct('${p.id}')"><i class="fa fa-pen"></i></button><button class="delete" onclick="deleteProduct('${p.id}')"><i class="fa fa-trash"></i></button></div></td></tr>`).join('') || '<tr><td colspan="8">No products found.</td></tr>';
+            let q = (document.getElementById('productSearch')?.value || '').toLowerCase();
+            let f = document.getElementById('stockFilter')?.value || '';
+
+            let rows = db.products.filter(p =>
+                (p.name + ' ' + p.brand + ' ' + p.size + ' ' + p.id).toLowerCase().includes(q) &&
+                (!f || (f === 'low' ? Number(p.stock) <= Number(p.reorder) : Number(p.stock) > Number(p.reorder)))
+            );
+
+            document.getElementById('productCount').textContent = db.products.length;
+            document.getElementById('productUnits').textContent = db.products.reduce((a, p) => a + Number(p.stock), 0);
+            document.getElementById('lowStockCount').textContent = db.products.filter(p => Number(p.stock) <= Number(p.reorder)).length;
+
+            document.getElementById('productsTable').innerHTML = rows.length ?
+                rows.map(p => `<tr>
+   <td>${escapeHTML(p.id)}</td>
+   <td><b>${escapeHTML(p.name)}</b><br><small style="color:#999">${escapeHTML(p.brand)}</small></td>
+   <td>${escapeHTML(p.size)}</td>
+   <td>${peso(p.price)}</td>
+   <td><b>${p.stock}</b></td>
+   <td><span class="status ${Number(p.stock) <= Number(p.reorder) ? 'pending' : ''}">${Number(p.stock) <= Number(p.reorder) ? 'Low stock' : 'Available'}</span></td>
+   <td><div class="table-actions">
+    <button class="icon-btn edit" onclick="editProduct('${p.id}')"><i class="fa-solid fa-pen"></i></button>
+    <button class="icon-btn delete" onclick="deleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i></button>
+   </div></td>
+  </tr>`).join('') :
+                '<tr><td colspan="7"><div class="empty-state">No products found.</div></td></tr>';
         }
-        function openProduct(id = '') {
-            $('productForm').reset(); $('productId').value = id; $('productTitle').textContent = id ? 'Edit Product' : 'Add Product';
-            if (id) { let p = product(id); $('productName').value = p.name; $('productBrand').value = p.brand; $('productSize').value = p.size; $('productPrice').value = p.price; $('productStock').value = p.stock }
+
+        function openProductModal(id = null) {
+            document.getElementById('productForm').reset();
+            document.getElementById('productEditId').value = id || '';
+            document.getElementById('productReorder').value = 5;
+            document.getElementById('productModalTitle').textContent = id ? 'Edit Product' : 'Add Product';
+
+            if (id) {
+                let p = product(id);
+                document.getElementById('productName').value = p.name;
+                document.getElementById('productBrand').value = p.brand;
+                document.getElementById('productSize').value = p.size;
+                document.getElementById('productPrice').value = p.price;
+                document.getElementById('productStock').value = p.stock;
+                document.getElementById('productReorder').value = p.reorder;
+            }
             openModal('productModal');
         }
-        function editProduct(id) { openProduct(id) }
-        $('productForm').onsubmit = e => {
-            e.preventDefault(); let id = $('productId').value;
-            let data = { name: $('productName').value, brand: $('productBrand').value, size: $('productSize').value, price: Number($('productPrice').value), stock: Number($('productStock').value) };
-            if (id) Object.assign(product(id), data); else db.products.push({ id: 'P' + Date.now(), ...data });
-            closeModal('productModal'); refresh();
-        };
+        function editProduct(id) { openProductModal(id) }
+
+        document.getElementById('productForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            let id = document.getElementById('productEditId').value;
+            let obj = {
+                name: document.getElementById('productName').value.trim(),
+                brand: document.getElementById('productBrand').value,
+                size: document.getElementById('productSize').value.trim(),
+                price: Number(document.getElementById('productPrice').value),
+                stock: Number(document.getElementById('productStock').value),
+                reorder: Number(document.getElementById('productReorder').value || 5)
+            };
+
+            if (id) Object.assign(product(id), obj);
+            else db.products.push({ id: uid('P'), ...obj });
+
+            closeModal('productModal');
+            refreshAll();
+        });
+
         function deleteProduct(id) {
-            if (db.sales.some(s => s.productId === id)) return alert('This product has sales history. Keep it to preserve transaction records.');
-            if (confirm('Delete this product?')) { db.products = db.products.filter(p => p.id !== id); refresh() }
+            if (db.sales.some(s => s.productId === id)) {
+                alert('This product is referenced by a sales record. Keep it in the catalog or remove its related sales records first.');
+                return;
+            }
+            if (confirm('Delete this product?')) {
+                db.products = db.products.filter(p => p.id !== id);
+                refreshAll();
+            }
         }
 
         function renderCustomers() {
-            let q = ($('customerSearch')?.value || '').toLowerCase();
-            let rows = db.customers.filter(c => (c.id + c.name + c.phone + c.email + c.address).toLowerCase().includes(q));
-            $('customersTable').innerHTML = rows.map(c => `<tr><td>${c.id}</td><td><b>${safe(c.name)}</b></td><td>${safe(c.phone)}</td><td>${safe(c.email)}</td><td>${safe(c.address)}</td><td>${db.sales.filter(s => s.customerId === c.id).length}</td><td><div class="actions"><button class="edit" onclick="editCustomer('${c.id}')"><i class="fa fa-pen"></i></button><button class="delete" onclick="deleteCustomer('${c.id}')"><i class="fa fa-trash"></i></button></div></td></tr>`).join('') || '<tr><td colspan="7">No customers found.</td></tr>';
+            let q = (document.getElementById('customerSearch')?.value || '').toLowerCase();
+            let rows = db.customers.filter(c => (c.id + ' ' + c.name + ' ' + c.phone + ' ' + c.email + ' ' + c.address).toLowerCase().includes(q));
+
+            document.getElementById('customersTable').innerHTML = rows.length ?
+                rows.map(c => `<tr>
+   <td>${escapeHTML(c.id)}</td>
+   <td><b>${escapeHTML(c.name)}</b></td>
+   <td>${escapeHTML(c.phone)}</td>
+   <td>${escapeHTML(c.email || '—')}</td>
+   <td>${escapeHTML(c.address || '—')}</td>
+   <td>${db.sales.filter(s => s.customerId === c.id).length}</td>
+   <td><div class="table-actions">
+    <button class="icon-btn edit" onclick="editCustomer('${c.id}')"><i class="fa-solid fa-pen"></i></button>
+    <button class="icon-btn delete" onclick="deleteCustomer('${c.id}')"><i class="fa-solid fa-trash"></i></button>
+   </div></td>
+  </tr>`).join('') :
+                '<tr><td colspan="7"><div class="empty-state">No customers found.</div></td></tr>';
         }
-        function openCustomer(id = '') {
-            $('customerForm').reset(); $('customerId').value = id; $('customerTitle').textContent = id ? 'Edit Customer' : 'Add Customer';
-            if (id) { let c = customer(id); $('customerName').value = c.name; $('customerPhone').value = c.phone; $('customerEmail').value = c.email; $('customerAddress').value = c.address }
+
+        function openCustomerModal(id = null) {
+            document.getElementById('customerForm').reset();
+            document.getElementById('customerEditId').value = id || '';
+            document.getElementById('customerModalTitle').textContent = id ? 'Edit Customer' : 'Add Customer';
+
+            if (id) {
+                let c = db.customers.find(x => x.id === id);
+                document.getElementById('customerName').value = c.name;
+                document.getElementById('customerPhone').value = c.phone;
+                document.getElementById('customerEmail').value = c.email;
+                document.getElementById('customerAddress').value = c.address;
+            }
             openModal('customerModal');
         }
-        function editCustomer(id) { openCustomer(id) }
-        $('customerForm').onsubmit = e => {
-            e.preventDefault(); let id = $('customerId').value;
-            let data = { name: $('customerName').value, phone: $('customerPhone').value, email: $('customerEmail').value, address: $('customerAddress').value };
-            if (id) Object.assign(customer(id), data); else db.customers.push({ id: 'C' + Date.now(), ...data });
-            closeModal('customerModal'); refresh();
-        };
+        function editCustomer(id) { openCustomerModal(id) }
+
+        document.getElementById('customerForm').addEventListener('submit', e => {
+            e.preventDefault();
+
+            let id = document.getElementById('customerEditId').value;
+            let obj = {
+                name: document.getElementById('customerName').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim(),
+                email: document.getElementById('customerEmail').value.trim(),
+                address: document.getElementById('customerAddress').value.trim()
+            };
+
+            if (id) Object.assign(db.customers.find(c => c.id === id), obj);
+            else db.customers.push({ id: uid('C'), ...obj });
+
+            closeModal('customerModal');
+            refreshAll();
+        });
+
         function deleteCustomer(id) {
-            if (db.sales.some(s => s.customerId === id)) return alert('This customer has sales history. Keep the record for transaction history.');
-            if (confirm('Delete this customer?')) { db.customers = db.customers.filter(c => c.id !== id); refresh() }
+            if (db.sales.some(s => s.customerId === id)) {
+                alert('This customer has sales history. Keep the customer record to preserve transaction history.');
+                return;
+            }
+            if (confirm('Delete this customer?')) {
+                db.customers = db.customers.filter(c => c.id !== id);
+                refreshAll();
+            }
         }
 
         function renderAnalytics() {
             let completed = db.sales.filter(s => s.status === 'Completed');
-            let revenue = completed.reduce((a, s) => a + amount(s), 0);
-            $('averageOrder').textContent = money(db.sales.length ? revenue / db.sales.length : 0);
-            $('completedCount').textContent = completed.length;
-            $('pendingCount').textContent = db.sales.filter(s => s.status === 'Pending').length;
-            $('unitsSold').textContent = completed.reduce((a, s) => a + s.qty, 0);
-            chart('monthlyChart', 'bar', ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], [{ label: 'Revenue', data: Array.from({ length: 12 }, (_, i) => completed.filter(s => new Date(s.date + 'T00:00:00').getMonth() === i).reduce((a, s) => a + amount(s), 0)), backgroundColor: '#f5bd35', borderRadius: 5 }], { plugins: { legend: { display: false } } });
+            let revenue = completed.reduce((a, s) => a + total(s), 0);
+            let orders = db.sales.length;
+
+            document.getElementById('avgOrder').textContent = peso(orders ? revenue / orders : 0);
+            document.getElementById('completedOrders').textContent = completed.length;
+            document.getElementById('pendingOrders').textContent = db.sales.filter(s => s.status === 'Pending').length;
+            document.getElementById('unitsSold').textContent = completed.reduce((a, s) => a + Number(s.qty), 0);
+
             let statuses = ['Completed', 'Pending', 'Cancelled'];
-            chart('statusChart', 'doughnut', statuses, [{ data: statuses.map(st => db.sales.filter(s => s.status === st).length), backgroundColor: ['#3ca66b', '#f2bd45', '#dc6262'] }], { cutout: '65%' });
-            let summary = {};
-            completed.forEach(s => { summary[s.productId] ??= { qty: 0, revenue: 0 }; summary[s.productId].qty += s.qty; summary[s.productId].revenue += amount(s) });
-            $('summaryTable').innerHTML = Object.entries(summary).map(([id, x]) => { let p = product(id); return p ? `<tr><td>${safe(p.name)}</td><td>${safe(p.brand)}</td><td>${x.qty}</td><td>${money(x.revenue)}</td><td>${p.stock}</td></tr>` : '' }).join('') || '<tr><td colspan="5">No sales data available.</td></tr>';
+            let counts = statuses.map(st => db.sales.filter(s => s.status === st).length);
+
+            drawChart('statusChart', 'doughnut', statuses, [
+                { data: counts, backgroundColor: ['#3ca66b', '#f2bd45', '#dc6262'], borderColor: '#fff', borderWidth: 3 }
+            ], { cutout: '68%', plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 9 } } } });
+
+            const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthly = Array(12).fill(0);
+
+            completed.forEach(s => {
+                let d = new Date(s.date + 'T00:00:00');
+                if (!isNaN(d)) monthly[d.getMonth()] += total(s);
+            });
+
+            drawChart('monthlyChart', 'bar', labels, [
+                { label: 'Revenue', data: monthly, backgroundColor: '#f5bd35', borderRadius: 5 }
+            ], {
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: v => '₱' + Number(v).toLocaleString(), font: { size: 9 } }, grid: { color: '#eee' } },
+                    x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+                }
+            });
+
+            let sums = {};
+            completed.forEach(s => {
+                sums[s.productId] ??= { qty: 0, revenue: 0 };
+                sums[s.productId].qty += Number(s.qty);
+                sums[s.productId].revenue += total(s);
+            });
+
+            let rows = Object.entries(sums).map(([id, x]) => ({ p: product(id), ...x })).filter(x => x.p);
+
+            document.getElementById('productSummaryTable').innerHTML = rows.length ?
+                rows.map(x => `<tr><td>${escapeHTML(x.p.name)}</td><td>${escapeHTML(x.p.brand)}</td><td>${x.qty}</td><td>${peso(x.revenue)}</td><td>${x.p.stock}</td></tr>`).join('') :
+                '<tr><td colspan="5"><div class="empty-state">No completed product sales.</div></td></tr>';
         }
+
         function renderReports() {
-            $('reportRevenue').textContent = money(db.sales.filter(s => s.status === 'Completed').reduce((a, s) => a + amount(s), 0));
-            $('reportOrders').textContent = db.sales.length;
-            $('reportCustomers').textContent = db.customers.length;
+            let completed = db.sales.filter(s => s.status === 'Completed');
+            document.getElementById('reportRevenue').textContent = peso(completed.reduce((a, s) => a + total(s), 0));
+            document.getElementById('reportOrders').textContent = db.sales.length;
+            document.getElementById('reportCustomers').textContent = db.customers.length;
         }
+
         function exportCSV(type) {
             let rows, filename;
-            if (type === 'sales') { rows = [['Order ID', 'Date', 'Customer', 'Product', 'Quantity', 'Unit Price', 'Total', 'Payment', 'Status'], ...db.sales.map(s => [s.id, s.date, customer(s.customerId)?.name, productLabel(s.productId), s.qty, s.price, amount(s), s.payment, s.status])]; filename = 'intire_sales.csv' }
-            else if (type === 'products') { rows = [['ID', 'Name', 'Brand', 'Size', 'Price', 'Stock'], ...db.products.map(p => [p.id, p.name, p.brand, p.size, p.price, p.stock])]; filename = 'intire_products.csv' }
-            else { rows = [['ID', 'Name', 'Phone', 'Email', 'Address'], ...db.customers.map(c => [c.id, c.name, c.phone, c.email, c.address])]; filename = 'intire_customers.csv' }
-            let csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
-            let blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
-            let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+
+            if (type === 'sales') {
+                rows = [
+                    ['Order ID', 'Date', 'Customer', 'Product', 'Quantity', 'Unit Price', 'Total Amount', 'Payment Method', 'Status'],
+                    ...db.sales.map(s => [s.id, s.date, customerName(s.customerId), productName(s.productId), s.qty, s.price, total(s), s.payment, s.status])
+                ];
+                filename = 'intire_sales.csv';
+            } else if (type === 'products') {
+                rows = [
+                    ['Product ID', 'Product Name', 'Brand', 'Tire Size', 'Unit Price', 'Stock', 'Reorder Level'],
+                    ...db.products.map(p => [p.id, p.name, p.brand, p.size, p.price, p.stock, p.reorder])
+                ];
+                filename = 'intire_products.csv';
+            } else {
+                rows = [
+                    ['Customer ID', 'Full Name', 'Phone', 'Email', 'Address'],
+                    ...db.customers.map(c => [c.id, c.name, c.phone, c.email, c.address])
+                ];
+                filename = 'intire_customers.csv';
+            }
+
+            const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
         }
-        function refresh() { save(); renderAll() }
-        function renderAll() { renderDashboard(); renderSales(); renderProducts(); renderCustomers(); renderAnalytics(); renderReports() }
-        function resetData() { if (confirm('Reset demo data?')) { db = structuredClone(seed); refresh() } }
-        $('globalSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { showPage('sales'); $('salesSearch').value = e.target.value; renderSales() } });
-        document.querySelectorAll('.modal-bg').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show') }));
-        save(); renderAll();
+
+        function resetDemoData() {
+            if (confirm('Reset all browser demo records to the original sample data?')) {
+                db = JSON.parse(JSON.stringify(seed));
+                saveDB();
+                renderAll();
+                alert('Demo data has been reset.');
+            }
+        }
+
+        document.getElementById('globalSearch').addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+                let q = e.target.value.trim();
+                if (!q) return;
+                showPage('sales');
+                document.getElementById('salesSearch').value = q;
+                renderSales();
+            }
+        });
+
+        document.getElementById('dashboardPeriod').addEventListener('change', renderDashboard);
+
+        document.querySelectorAll('.modal-backdrop-custom').forEach(el => {
+            el.addEventListener('click', e => {
+                if (e.target === el) el.classList.remove('show');
+            });
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-backdrop-custom.show').forEach(x => x.classList.remove('show'));
+            }
+        });
+
+        saveDB();
+        renderAll();
     </script>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+
 </body>
 
 </html>
